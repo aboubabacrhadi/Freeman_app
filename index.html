@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freeman - Boutique</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#f59e0b" />
+</head>
+<body>
+
+  <!-- En-tête principal -->
+  <header class="topbar">
+    <div class="brand" id="brandTrigger" title="Freeman">
+      <h1>FREEMAN</h1>
+      <span class="subtitle">Boutique Officielle</span>
+    </div>
+    <div class="header-actions">
+      <button id="openCartBtn" class="btn-cart">
+        Panier <span id="cartCount" class="badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Barre de recherche et filtres -->
+  <section class="filters-bar">
+    <input type="search" id="searchInput" placeholder="Rechercher un article..." />
+    <div id="categoryTabs" class="category-tabs">
+      <button class="tab active" data-cat="Tout">Tout</button>
+    </div>
+  </section>
+
+  <!-- Catalogue Public -->
+  <main class="container">
+    <div id="productGrid" class="product-grid"></div>
+    <p id="emptyCatalogMsg" class="empty-msg hidden">Aucun article disponible pour le moment.</p>
+  </main>
+
+  <!-- Modale Panier & Commande Client -->
+  <div id="cartModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Votre Panier</h2>
+        <button class="close-btn" data-close="cartModal">&times;</button>
+      </div>
+
+      <div id="cartItemsList" class="cart-list"></div>
+      <div class="cart-total-row">
+        <span>Total à payer :</span>
+        <strong id="cartTotal">0 FCFA</strong>
+      </div>
+
+      <form id="checkoutForm" class="checkout-form">
+        <h3>Finaliser la commande</h3>
+        <input type="text" id="custName" placeholder="Votre nom complet *" required />
+        <input type="tel" id="custPhone" placeholder="Numéro de téléphone *" required />
+        <input type="text" id="custAddress" placeholder="Quartier / Adresse de livraison (ou Retrait) *" required />
+        <textarea id="custNote" rows="2" placeholder="Précision (taille, couleur, heure...)"></textarea>
+        <button type="submit" class="btn-primary full">Commander & Envoyer sur WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modale Connexion Admin (Triple-clic sur FREEMAN) -->
+  <div id="adminLoginModal" class="modal hidden">
+    <div class="modal-content small">
+      <div class="modal-header">
+        <h2>Accès Administrateur</h2>
+        <button class="close-btn" data-close="adminLoginModal">&times;</button>
+      </div>
+      <form id="adminLoginForm">
+        <p class="hint">Entrez le code PIN administrateur pour gérer Freeman.</p>
+        <input type="password" id="adminPinInput" inputmode="numeric" placeholder="Code PIN (défaut : 1234)" required />
+        <button type="submit" class="btn-primary full">Déverrouiller</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Panneau d'Administration Complet -->
+  <div id="adminPanelModal" class="modal hidden">
+    <div class="modal-content large">
+      <div class="modal-header">
+        <h2>Gestion Freeman (Admin)</h2>
+        <button class="close-btn" data-close="adminPanelModal">&times;</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-panel="adminAdd">Ajouter article</button>
+        <button class="admin-tab" data-panel="adminStock">Catalogue (<span id="adminProdCount">0</span>)</button>
+        <button class="admin-tab" data-panel="adminOrders">Commandes (<span id="adminOrderCount">0</span>)</button>
+        <button class="admin-tab" data-panel="adminSettings">Réglages</button>
+      </div>
+
+      <!-- 1. Ajouter un produit -->
+      <div id="adminAdd" class="admin-section">
+        <form id="addProductForm" class="admin-form">
+          <label>Photo de l'article *</label>
+          <input type="file" id="prodImage" accept="image/*" required />
+          <input type="text" id="prodName" placeholder="Nom de l'article *" required />
+          <input type="number" id="prodPrice" placeholder="Prix en FCFA *" min="0" required />
+          <input type="text" id="prodCategory" placeholder="Catégorie (ex: Chaussures, Montres, Habits) *" required />
+          <textarea id="prodDesc" rows="2" placeholder="Description courte (optionnel)"></textarea>
+          <button type="submit" class="btn-primary full">Publier dans la boutique</button>
+        </form>
+      </div>
+
+      <!-- 2. Gérer le stock -->
+      <div id="adminStock" class="admin-section hidden">
+        <div id="adminProductList" class="admin-list"></div>
+      </div>
+
+      <!-- 3. Gérer les commandes -->
+      <div id="adminOrders" class="admin-section hidden">
+        <div id="adminOrdersList" class="admin-list"></div>
+      </div>
+
+      <!-- 4. Paramètres (WhatsApp & PIN) -->
+      <div id="adminSettings" class="admin-section hidden">
+        <form id="settingsForm" class="admin-form">
+          <label>Numéro WhatsApp de réception (avec indicatif, sans +)</label>
+          <input type="tel" id="setWhatsapp" placeholder="Ex: 22790000000" required />
+          <label>Nouveau code PIN Administrateur</label>
+          <input type="password" id="setPin" inputmode="numeric" placeholder="Ex: 2580" required />
+          <button type="submit" class="btn-primary full">Enregistrer les paramètres</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
